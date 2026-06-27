@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MAHA TET Mock Test — Mathematics practice for Maharashtra Teacher Eligibility Test with 3 difficulty levels, geometry diagrams, charts, and OMR-style results." />
+  <title>MAHA TET Mock Test | महाराष्ट्र शिक्षक पात्रता परीक्षा</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- ═══════════════ START SCREEN ═══════════════ -->
+    <div id="start-screen">
+      <div class="test-header">
+        <div class="header-top">
+          <div class="header-brand">
+            <div class="brand-icon">📝</div>
+            <div class="brand-text">
+              <h1>MAHA TET Mock Test</h1>
+              <p>महाराष्ट्र शिक्षक पात्रता परीक्षा</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="start-screen">
+        <div class="brand-icon-large">📝</div>
+        <h2>MAHA TET Mock Test</h2>
+        <p class="subtitle">महाराष्ट्र शिक्षक पात्रता परीक्षा — सराव चाचणी</p>
+
+        <!-- Paper Selection -->
+        <div class="paper-selection">
+          <h3>📄 Choose Your Test Paper / चाचणी पेपर निवडा</h3>
+          <div class="paper-cards" id="paper-cards">
+            <!-- Dynamically generated -->
+          </div>
+        </div>
+
+        <div class="rules-card">
+          <h3>📋 Test Instructions / परीक्षा सूचना</h3>
+          <ul class="rules-list">
+            <li><span class="icon">📌</span> Subject: Mathematics only / विषय: फक्त गणित</li>
+            <li><span class="icon">📌</span> Total 30 multiple-choice questions / एकूण ३० बहुपर्यायी प्रश्न</li>
+            <li><span class="icon">⏱️</span> Time limit: 30 minutes / वेळ मर्यादा: ३० मिनिटे</li>
+            <li><span class="icon">✅</span> Select one option per question / प्रत्येक प्रश्नासाठी एक पर्याय निवडा</li>
+            <li><span class="icon">🔄</span> Navigate between questions freely / प्रश्नांमध्ये मुक्तपणे वावरता येते</li>
+            <li><span class="icon">⚡</span> Auto-submits when time runs out / वेळ संपल्यावर आपोआप सबमिट</li>
+            <li><span class="icon">📐</span> Paper 2: Geometry diagrams / पेपर २: भूमिती आकृत्या</li>
+            <li><span class="icon">📊</span> Paper 3: Graph & chart questions / पेपर ३: आलेख व तक्ते</li>
+            <li><span class="icon">📄</span> OMR Answer Sheet shown with results / निकालासोबत OMR शीट दिसते</li>
+            <li><span class="icon">⌨️</span> Keyboard: A/B/C/D to select, ← → to navigate</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ TEST SCREEN ═══════════════ -->
+    <div id="test-screen" class="hidden">
+
+      <!-- Header with timer -->
+      <div class="test-header">
+        <div class="header-top">
+          <div class="header-brand">
+            <div class="brand-icon">📝</div>
+            <div class="brand-text">
+              <h1 id="test-title">MAHA TET Mock Test</h1>
+              <p id="test-subtitle">महाराष्ट्र शिक्षक पात्रता परीक्षा</p>
+            </div>
+          </div>
+          <div class="timer-box" id="timer-box">
+            <span class="timer-icon">⏱️</span>
+            <span class="timer-display" id="timer-display">30:00</span>
+          </div>
+        </div>
+        <div class="info-bar">
+          <div class="info-chip"><span class="icon">📄</span> 30 Questions</div>
+          <div class="info-chip"><span class="icon">⏱️</span> 30 Minutes</div>
+          <div class="info-chip"><span class="icon">✅</span> 1 Mark Each</div>
+          <div class="info-chip"><span class="icon">📐</span> Mathematics</div>
+          <div class="info-chip" id="difficulty-chip"><span class="icon">📊</span> <span id="difficulty-label">Easy</span></div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-section">
+        <div class="progress-info">
+          <span class="progress-label">Progress</span>
+          <span class="progress-count" id="progress-count">0 / 30 answered</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="question-card" id="question-card"></div>
+
+      <!-- Navigation -->
+      <div class="nav-bar">
+        <button class="nav-btn" id="prev-btn" onclick="prevQuestion()">
+          ← Previous
+        </button>
+        <span class="nav-indicator" id="nav-indicator">1 / 30</span>
+        <button class="nav-btn primary" id="next-btn" onclick="nextQuestion()">
+          Next →
+        </button>
+        <button class="nav-btn submit hidden" id="submit-btn" onclick="confirmSubmit()">
+          ✅ Submit Test
+        </button>
+      </div>
+
+      <!-- Question Grid -->
+      <div class="question-grid-section">
+        <div class="grid-title">Question Palette</div>
+        <div class="question-grid" id="question-grid"></div>
+        <div class="grid-legend">
+          <div class="legend-item"><div class="legend-dot current"></div> Current</div>
+          <div class="legend-item"><div class="legend-dot answered"></div> Answered</div>
+          <div class="legend-item"><div class="legend-dot unanswered"></div> Unanswered</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══════════════ RESULT SCREEN ═══════════════ -->
+    <div id="result-screen" class="hidden"></div>
+
+  </div>
+
+  <!-- Scripts: questions first (defines ALL_PAPERS), then app logic -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
